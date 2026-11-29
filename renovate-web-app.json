@@ -1,0 +1,15 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "What the NB Limited web apps that pin exact versions add to renovate-config.",
+  "extends": [":pinAllExceptPeerDependencies"],
+  "packageRules": [
+    {
+      "description": "Runtime versions change what production runs: their own pull request, after approval on the Dependency Dashboard, merged by a person. They stay on their major line (24, 3.12) rather than pinned to a patch, so CI, local and Vercel all run its newest release.",
+      "matchDepNames": ["python", "node", "postgres"],
+      "groupName": "runtime versions",
+      "dependencyDashboardApproval": true,
+      "automerge": false,
+      "rangeStrategy": "replace"
+    }
+  ]
+}
